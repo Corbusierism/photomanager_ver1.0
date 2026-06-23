@@ -1,11 +1,11 @@
 """Export dialog for organizing photos by date into a folder hierarchy."""
 
-from PyQt6.QtWidgets import (
+from PyQt5.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel,
     QPushButton, QProgressBar, QFileDialog,
     QCheckBox, QGroupBox, QLineEdit, QDialogButtonBox,
 )
-from PyQt6.QtCore import pyqtSignal, Qt
+from PyQt5.QtCore import pyqtSignal, Qt
 
 
 class ExportDialog(QDialog):
@@ -122,8 +122,8 @@ class ExportDialog(QDialog):
         cancel_btn = QPushButton("取消")
         cancel_btn.clicked.connect(self.reject)
 
-        btn_box.addButton(self.start_btn, QDialogButtonBox.ButtonRole.AcceptRole)
-        btn_box.addButton(cancel_btn, QDialogButtonBox.ButtonRole.RejectRole)
+        btn_box.addButton(self.start_btn, QDialogButtonBox.AcceptRole)
+        btn_box.addButton(cancel_btn, QDialogButtonBox.RejectRole)
         layout.addWidget(btn_box)
 
         # Enable start button when destination is set

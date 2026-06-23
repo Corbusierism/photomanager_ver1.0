@@ -2,12 +2,12 @@
 
 from pathlib import Path
 
-from PyQt6.QtWidgets import (
+from PyQt5.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel,
     QPushButton, QListWidget, QListWidgetItem,
     QFileDialog, QDialogButtonBox, QMessageBox,
 )
-from PyQt6.QtCore import pyqtSignal, Qt
+from PyQt5.QtCore import pyqtSignal, Qt
 
 
 class WelcomeDialog(QDialog):
@@ -33,7 +33,7 @@ class WelcomeDialog(QDialog):
             "<h1>Photo Manager</h1>"
             "<h2>Dual-Dimension Photo Organizer</h2>"
         )
-        welcome_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        welcome_label.setAlignment(Qt.AlignCenter)
         layout.addWidget(welcome_label)
 
         intro_label = QLabel(
@@ -75,10 +75,10 @@ class WelcomeDialog(QDialog):
         skip_btn.clicked.connect(self.accept)
 
         btn_box.addButton(
-            self.start_btn, QDialogButtonBox.ButtonRole.AcceptRole
+            self.start_btn, QDialogButtonBox.AcceptRole
         )
         btn_box.addButton(
-            skip_btn, QDialogButtonBox.ButtonRole.RejectRole
+            skip_btn, QDialogButtonBox.RejectRole
         )
         layout.addWidget(btn_box)
 
@@ -93,7 +93,7 @@ class WelcomeDialog(QDialog):
         item = QListWidgetItem()
         item.setText(f"{event_name}\n  {folder_path}")
         item.setData(
-            Qt.ItemDataRole.UserRole, (folder_path, event_name)
+            Qt.UserRole, (folder_path, event_name)
         )
         self.folder_list.addItem(item)
         self._selected_folders.append((folder_path, event_name))
@@ -105,9 +105,9 @@ class WelcomeDialog(QDialog):
                 self,
                 "No folders added",
                 "You have not added any photo folders yet. Skip for now?",
-                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.Yes | QMessageBox.No,
             )
-            if reply == QMessageBox.StandardButton.Yes:
+            if reply == QMessageBox.Yes:
                 self.accept()
             return
 

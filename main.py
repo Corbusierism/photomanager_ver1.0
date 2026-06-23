@@ -12,8 +12,8 @@ import sys
 import logging
 from pathlib import Path
 
-from PyQt6.QtWidgets import QApplication
-from PyQt6.QtCore import Qt
+from PyQt5.QtWidgets import QApplication
+from PyQt5.QtCore import Qt
 
 from app.controllers.app_controller import AppController
 from app.constants import DATA_DIR
@@ -61,7 +61,7 @@ def main() -> None:
     app = QApplication(sys.argv)
     app.setApplicationName("Photo Manager")
     app.setOrganizationName("PhotoManager")
-    app.setAttribute(Qt.ApplicationAttribute.AA_UseHighDpiPixmaps)
+    app.setAttribute(Qt.AA_UseHighDpiPixmaps)
 
     # Apply theme
     load_stylesheet(app)

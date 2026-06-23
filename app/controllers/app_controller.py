@@ -3,8 +3,8 @@
 import logging
 from pathlib import Path
 
-from PyQt6.QtCore import QObject, QThread, pyqtSlot, QTimer
-from PyQt6.QtWidgets import (
+from PyQt5.QtCore import QObject, QThread, pyqtSlot, QTimer
+from PyQt5.QtWidgets import (
     QFileDialog, QMessageBox, QInputDialog, QApplication,
 )
 
@@ -355,10 +355,10 @@ class AppController(QObject):
             "确认移除",
             f"确定要移除事件 '{folder.event_name}' 吗？\n\n"
             "照片文件不会被删除，只会从索引中移除此事件。",
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.Yes | QMessageBox.No,
         )
 
-        if reply == QMessageBox.StandardButton.Yes:
+        if reply == QMessageBox.Yes:
             self.folder_repo.remove(folder_id)
             self._refresh_all_views()
             self.main_window.update_status(

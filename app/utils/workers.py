@@ -1,10 +1,10 @@
-"""Background worker objects for threading with PyQt6 signals."""
+"""Background worker objects for threading with PyQt5 signals."""
 
 import logging
 from pathlib import Path
 from typing import Optional
 
-from PyQt6.QtCore import QObject, pyqtSignal, pyqtSlot
+from PyQt5.QtCore import QObject, pyqtSignal, pyqtSlot
 
 from app.utils.file_scanner import FileScanner
 from app.utils.exif_reader import ExifReader, ExifData

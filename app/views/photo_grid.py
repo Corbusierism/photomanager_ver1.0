@@ -3,13 +3,13 @@
 import logging
 from pathlib import Path
 
-from PyQt6.QtWidgets import (
+from PyQt5.QtWidgets import (
     QListView, QAbstractItemView, QWidget, QVBoxLayout, QLabel,
 )
-from PyQt6.QtCore import (
+from PyQt5.QtCore import (
     Qt, pyqtSignal, QSize, QAbstractListModel, QModelIndex,
 )
-from PyQt6.QtGui import QPixmap, QIcon, QColor, QPainter
+from PyQt5.QtGui import QPixmap, QIcon, QColor, QPainter
 
 from app.constants import ThumbnailSize
 
@@ -41,16 +41,16 @@ class PhotoListModel(QAbstractListModel):
 
         photo = self._photos[index.row()]
 
-        if role == Qt.ItemDataRole.DisplayRole:
+        if role == Qt.DisplayRole:
             return photo.file_name
 
-        elif role == Qt.ItemDataRole.DecorationRole:
+        elif role == Qt.DecorationRole:
             return self._get_icon(photo)
 
-        elif role == Qt.ItemDataRole.UserRole:
+        elif role == Qt.UserRole:
             return photo
 
-        elif role == Qt.ItemDataRole.ToolTipRole:
+        elif role == Qt.ToolTipRole:
             return self._tooltip(photo)
 
         return None
@@ -97,7 +97,7 @@ class PhotoListModel(QAbstractListModel):
                 photo.thumb_128_path = thumb_path
                 photo.thumbnail_status = "ready"
                 index = self.index(row, 0)
-                self.dataChanged.emit(index, index, [Qt.ItemDataRole.DecorationRole])
+                self.dataChanged.emit(index, index, [Qt.DecorationRole])
                 break
 
     def refresh_photos(self, photo_ids: list[int] = None) -> None:
@@ -143,7 +143,7 @@ class PhotoListModel(QAbstractListModel):
         font.setPointSize(10)
         painter.setFont(font)
         painter.drawText(
-            pixmap.rect(), Qt.AlignmentFlag.AlignCenter, "🖼️"
+            pixmap.rect(), Qt.AlignCenter, "🖼️"
         )
         painter.end()
         return pixmap
@@ -170,20 +170,20 @@ class PhotoGridView(QListView):
         self._model = PhotoListModel(thumbnailer)
         self.setModel(self._model)
 
-        self.setViewMode(QListView.ViewMode.IconMode)
+        self.setViewMode(QListView.IconMode)
         self.setIconSize(QSize(160, 160))
         self.setGridSize(QSize(180, 200))
-        self.setResizeMode(QListView.ResizeMode.Adjust)
+        self.setResizeMode(QListView.Adjust)
         self.setSelectionMode(
-            QAbstractItemView.SelectionMode.ExtendedSelection
+            QAbstractItemView.ExtendedSelection
         )
         self.setWrapping(True)
         self.setUniformItemSizes(True)
         self.setEditTriggers(
-            QAbstractItemView.EditTrigger.NoEditTriggers
+            QAbstractItemView.NoEditTriggers
         )
         self.setContextMenuPolicy(
-            Qt.ContextMenuPolicy.CustomContextMenu
+            Qt.CustomContextMenu
         )
         self.setDragEnabled(False)
 
@@ -237,7 +237,7 @@ class PhotoGridView(QListView):
     # ------------------------------------------------------------------
 
     def _on_double_click(self, index) -> None:
-        photo = self._model.data(index, Qt.ItemDataRole.UserRole)
+        photo = self._model.data(index, Qt.UserRole)
         if photo and photo.id:
             self.photo_double_clicked.emit(photo.id)
 

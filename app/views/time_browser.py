@@ -1,9 +1,9 @@
 """Year/month tree browser for the time dimension."""
 
-from PyQt6.QtWidgets import (
+from PyQt5.QtWidgets import (
     QWidget, QVBoxLayout, QTreeWidget, QTreeWidgetItem, QLabel,
 )
-from PyQt6.QtCore import pyqtSignal, Qt
+from PyQt5.QtCore import pyqtSignal, Qt
 
 MONTH_NAMES_CN = [
     "", "一月", "二月", "三月", "四月", "五月", "六月",
@@ -69,7 +69,7 @@ class TimeBrowserWidget(QWidget):
             year_item.setText(
                 0, f"📅 {y['year']} 年  ({y['count']} 张)"
             )
-            year_item.setData(0, Qt.ItemDataRole.UserRole, (y["year"], 0))
+            year_item.setData(0, Qt.UserRole, (y["year"], 0))
             year_item.setFlags(
                 year_item.flags()
                 | Qt.ItemFlag.ItemIsAutoTristate
@@ -84,7 +84,7 @@ class TimeBrowserWidget(QWidget):
                     0, f"📆 {month_name}  ({m['count']} 张)"
                 )
                 month_item.setData(
-                    0, Qt.ItemDataRole.UserRole, (y["year"], m["month"])
+                    0, Qt.UserRole, (y["year"], m["month"])
                 )
 
             # Expand the most recent year by default
@@ -94,7 +94,7 @@ class TimeBrowserWidget(QWidget):
     def _on_item_clicked(
         self, item: QTreeWidgetItem, column: int
     ) -> None:
-        data = item.data(0, Qt.ItemDataRole.UserRole)
+        data = item.data(0, Qt.UserRole)
         if data:
             year, month = data
             self.node_selected.emit(year, month)

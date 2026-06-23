@@ -3,15 +3,15 @@
 import logging
 from pathlib import Path
 
-from PyQt6.QtWidgets import (
+from PyQt5.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel,
     QPushButton, QListWidget, QListWidgetItem,
     QFileDialog, QMessageBox, QGroupBox,
     QDialogButtonBox, QTabWidget, QWidget, QFormLayout,
     QSpinBox, QLineEdit,
 )
-from PyQt6.QtCore import pyqtSignal, Qt
-from PyQt6.QtGui import QColor, QBrush
+from PyQt5.QtCore import pyqtSignal, Qt
+from PyQt5.QtGui import QColor, QBrush
 
 from app.models.folder import FolderRepository, WatchedFolder
 from app.settings import AppConfig
@@ -116,8 +116,8 @@ class SettingsDialog(QDialog):
 
         # Dialog buttons
         btn_box = QDialogButtonBox(
-            QDialogButtonBox.StandardButton.Ok
-            | QDialogButtonBox.StandardButton.Cancel
+            QDialogButtonBox.Ok
+            | QDialogButtonBox.Cancel
         )
         btn_box.accepted.connect(self._on_accept)
         btn_box.rejected.connect(self.reject)
@@ -136,7 +136,7 @@ class SettingsDialog(QDialog):
                 f"   🏷️ 类型: {folder.event_type}"
             )
             item.setText(text)
-            item.setData(Qt.ItemDataRole.UserRole, folder.id)
+            item.setData(Qt.UserRole, folder.id)
             # Color indicator
             color = QColor(folder.icon_color)
             item.setForeground(QBrush(color))
@@ -177,7 +177,7 @@ class SettingsDialog(QDialog):
         if not current:
             return
 
-        folder_id = current.data(Qt.ItemDataRole.UserRole)
+        folder_id = current.data(Qt.UserRole)
         folder = self.folder_repo.find_by_id(folder_id)
 
         if not folder:
@@ -189,10 +189,10 @@ class SettingsDialog(QDialog):
             f"确定要移除事件 '{folder.event_name}' 吗？\n\n"
             "照片文件不会被删除，但将从索引中移除此事件的"
             "所有照片记录。",
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.Yes | QMessageBox.No,
         )
 
-        if reply == QMessageBox.StandardButton.Yes:
+        if reply == QMessageBox.Yes:
             self.folder_removed.emit(folder_id)
             self.folder_repo.remove(folder_id)
             self._load_data()

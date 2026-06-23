@@ -3,16 +3,17 @@
 import logging
 from pathlib import Path
 
-from PyQt6.QtWidgets import (
+from PyQt5.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel,
     QPushButton, QScrollArea, QSlider, QWidget, QFrame,
+    QAction, QShortcut,
 )
-from PyQt6.QtCore import (
+from PyQt5.QtCore import (
     Qt, pyqtSignal, QPoint, QTimer, QRectF,
 )
-from PyQt6.QtGui import (
+from PyQt5.QtGui import (
     QPixmap, QKeyEvent, QWheelEvent, QMouseEvent,
-    QAction, QShortcut, QKeySequence, QPalette, QColor,
+    QKeySequence, QPalette, QColor,
 )
 
 from app.constants import ThumbnailSize
@@ -31,7 +32,7 @@ class ZoomableImageLabel(QLabel):
         self._panning = False
         self._original_pixmap: QPixmap | None = None
 
-        self.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.setAlignment(Qt.AlignCenter)
         self.setMouseTracking(True)
         self.setMinimumSize(200, 200)
 
@@ -77,13 +78,13 @@ class ZoomableImageLabel(QLabel):
         scaled = self._original_pixmap.scaled(
             int(self._original_pixmap.width() * self._zoom),
             int(self._original_pixmap.height() * self._zoom),
-            Qt.AspectRatioMode.KeepAspectRatio,
-            Qt.TransformationMode.SmoothTransformation,
+            Qt.KeepAspectRatio,
+            Qt.SmoothTransformation,
         )
 
         # Create a larger pixmap to accommodate panning
         display = QPixmap(scaled.width(), scaled.height())
-        display.fill(Qt.GlobalColor.transparent)
+        display.fill(Qt.transparent)
 
         super().setPixmap(scaled)
 
@@ -94,10 +95,10 @@ class ZoomableImageLabel(QLabel):
             self.fit_to_window()
 
     def mousePressEvent(self, event: QMouseEvent) -> None:
-        if event.button() == Qt.MouseButton.LeftButton:
+        if event.button() == Qt.LeftButton:
             self._panning = True
             self._last_mouse_pos = event.pos()
-            self.setCursor(Qt.CursorShape.ClosedHandCursor)
+            self.setCursor(Qt.ClosedHandCursor)
 
     def mouseMoveEvent(self, event: QMouseEvent) -> None:
         if self._panning:
@@ -107,9 +108,9 @@ class ZoomableImageLabel(QLabel):
             self._apply_transform()
 
     def mouseReleaseEvent(self, event: QMouseEvent) -> None:
-        if event.button() == Qt.MouseButton.LeftButton:
+        if event.button() == Qt.LeftButton:
             self._panning = False
-            self.setCursor(Qt.CursorShape.ArrowCursor)
+            self.setCursor(Qt.ArrowCursor)
 
 
 class PhotoViewerDialog(QDialog):
@@ -156,7 +157,7 @@ class PhotoViewerDialog(QDialog):
     def _init_ui(self) -> None:
         self.setWindowTitle("Photo Viewer")
         self.setWindowFlags(
-            Qt.WindowType.Window | Qt.WindowType.FramelessWindowHint
+            Qt.Window | Qt.FramelessWindowHint
         )
         self.setStyleSheet("background-color: #1a1a1a;")
         self.showFullScreen()
@@ -167,7 +168,7 @@ class PhotoViewerDialog(QDialog):
         # Scroll area for large images
         self.scroll_area = QScrollArea()
         self.scroll_area.setWidgetResizable(True)
-        self.scroll_area.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.scroll_area.setAlignment(Qt.AlignCenter)
         self.scroll_area.setStyleSheet(
             "QScrollArea { background-color: #1a1a1a; border: none; }"
         )
@@ -196,7 +197,7 @@ class PhotoViewerDialog(QDialog):
         self.count_label.setStyleSheet(
             "color: #CCC; font-size: 13px; background: transparent;"
         )
-        self.count_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.count_label.setAlignment(Qt.AlignCenter)
 
         self.zoom_out_btn = self._make_nav_button("🔍−")
         self.fit_btn = self._make_nav_button("⊞ 适应")
@@ -232,7 +233,7 @@ class PhotoViewerDialog(QDialog):
         layout.setContentsMargins(0, 0, 0, 10)
         layout.addWidget(self.scroll_area, 1)
         layout.addWidget(nav_container, 0,
-                         Qt.AlignmentFlag.AlignCenter)
+                         Qt.AlignCenter)
 
         # Position info overlay
         self.info_label.move(15, 15)
@@ -293,8 +294,8 @@ class PhotoViewerDialog(QDialog):
                     if pixmap.width() > 2560 or pixmap.height() > 1600:
                         pixmap = pixmap.scaled(
                             2560, 1600,
-                            Qt.AspectRatioMode.KeepAspectRatio,
-                            Qt.TransformationMode.SmoothTransformation,
+                            Qt.KeepAspectRatio,
+                            Qt.SmoothTransformation,
                         )
                     return pixmap
             except Exception:
@@ -381,7 +382,7 @@ class PhotoViewerDialog(QDialog):
 
     def wheelEvent(self, event: QWheelEvent) -> None:
         """Ctrl+Scroll for zoom, regular scroll for prev/next."""
-        if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
+        if event.modifiers() & Qt.ControlModifier:
             # Zoom
             if event.angleDelta().y() > 0:
                 self.image_label.zoom_in(1.1)

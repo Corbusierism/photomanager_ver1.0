@@ -1,12 +1,12 @@
 """Main application window with dual-dimension sidebar and photo grid."""
 
-from PyQt6.QtWidgets import (
+from PyQt5.QtWidgets import (
     QMainWindow, QMenuBar, QToolBar, QStatusBar,
     QSplitter, QTabWidget, QWidget, QLabel,
-    QLineEdit, QMessageBox,
+    QLineEdit, QMessageBox, QAction,
 )
-from PyQt6.QtCore import Qt, QSize, pyqtSignal
-from PyQt6.QtGui import QAction, QKeySequence, QIcon
+from PyQt5.QtCore import Qt, QSize, pyqtSignal
+from PyQt5.QtGui import QKeySequence, QIcon
 
 from app.views.time_browser import TimeBrowserWidget
 from app.views.event_browser import EventBrowserWidget
@@ -211,9 +211,9 @@ class MainWindow(QMainWindow):
                 self,
                 "确认重新索引",
                 "将重新扫描所有事件文件夹并更新索引。\n这可能需要一些时间。是否继续？",
-                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.Yes | QMessageBox.No,
             )
-            if reply == QMessageBox.StandardButton.Yes:
+            if reply == QMessageBox.Yes:
                 self.controller.reindex_all()
 
     def _on_search(self) -> None:

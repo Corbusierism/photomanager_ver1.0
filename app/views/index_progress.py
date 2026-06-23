@@ -1,10 +1,10 @@
 """Progress dialog shown during photo indexing."""
 
-from PyQt6.QtWidgets import (
+from PyQt5.QtWidgets import (
     QDialog, QVBoxLayout, QLabel, QProgressBar, QPushButton,
     QHBoxLayout,
 )
-from PyQt6.QtCore import Qt, pyqtSignal, QTimer
+from PyQt5.QtCore import Qt, pyqtSignal, QTimer
 
 
 class IndexProgressDialog(QDialog):
@@ -21,7 +21,7 @@ class IndexProgressDialog(QDialog):
         self.setWindowTitle(title)
         self.setMinimumWidth(450)
         self.setWindowFlags(
-            self.windowFlags() & ~Qt.WindowType.WindowContextHelpButtonHint
+            self.windowFlags() & ~Qt.WindowContextHelpButtonHint
         )
 
         self._init_ui()

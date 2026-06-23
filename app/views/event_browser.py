@@ -1,10 +1,11 @@
 """Event folder tree browser for the event dimension."""
 
-from PyQt6.QtWidgets import (
+from PyQt5.QtWidgets import (
     QWidget, QVBoxLayout, QTreeWidget, QTreeWidgetItem, QLabel, QMenu,
+    QAction,
 )
-from PyQt6.QtCore import pyqtSignal, Qt, QPoint
-from PyQt6.QtGui import QColor, QBrush, QAction
+from PyQt5.QtCore import pyqtSignal, Qt, QPoint
+from PyQt5.QtGui import QColor, QBrush
 
 EVENT_TYPE_ICONS = {
     "trip": "✈️",
@@ -42,7 +43,7 @@ class EventBrowserWidget(QWidget):
         self.tree.setHeaderHidden(True)
         self.tree.setIndentation(8)
         self.tree.setContextMenuPolicy(
-            Qt.ContextMenuPolicy.CustomContextMenu
+            Qt.CustomContextMenu
         )
         self.tree.itemClicked.connect(self._on_item_clicked)
         self.tree.customContextMenuRequested.connect(self._on_context_menu)
@@ -75,7 +76,7 @@ class EventBrowserWidget(QWidget):
                 0,
                 f"{icon} {ev['event_name']}  ({ev.get('count', 0)} 张)",
             )
-            item.setData(0, Qt.ItemDataRole.UserRole, ev["id"])
+            item.setData(0, Qt.UserRole, ev["id"])
             # Apply color
             color = QColor(ev.get("icon_color", "#4A90D9"))
             item.setForeground(0, QBrush(color))
@@ -84,7 +85,7 @@ class EventBrowserWidget(QWidget):
     def _on_item_clicked(
         self, item: QTreeWidgetItem, column: int
     ) -> None:
-        event_id = item.data(0, Qt.ItemDataRole.UserRole)
+        event_id = item.data(0, Qt.UserRole)
         if event_id is not None:
             self.node_selected.emit(event_id)
 
@@ -93,7 +94,7 @@ class EventBrowserWidget(QWidget):
         if item is None:
             return
 
-        event_id = item.data(0, Qt.ItemDataRole.UserRole)
+        event_id = item.data(0, Qt.UserRole)
         if event_id is None:
             return
 
